@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usuarios - Plataforma de Tutorías</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="stylesheet" href="css/usuarios.css">
+</head>
+<body>
+
+<header class="encabezado">
+  <img class="logo" src="img/LOGO-TUTORIAS.png" alt="Logo">
+  <div>
+    <h1>Plataforma de Tutorías</h1>
+    <p>Sistema web para coordinar tutorías académicas de la Universidad de Guayaquil</p>
+    <p class="autor">Grupo #8 | Curso: SOF-S-MA-6-3</p>
+  </div>
+</header>
+
+<nav class="menu">
+  <a href="../index.html">Inicio</a>
+  <a class="activo" href="index.html">Usuarios</a>
+  <a href="../materias/index.html">Materias</a>
+  <a href="../agendamiento/index.html">Agendar</a>
+  <a href="../seguimiento/index.html">Seguimiento</a>
+  <a href="../retroalimentacion/index.html">Retroalimentación</a>
+  <a href="../login.html">Cerrar sesión</a>
+</nav>
+
+<main class="contenedor">
+  <h2>Gestión de usuarios</h2>
+  <p class="subtitulo">Estudiantes y docentes registrados en la plataforma. Total: <strong id="contador">0</strong></p>
+
+  <div id="aviso-lista" class="aviso" role="alert" hidden></div>
+
+  <div class="barra-acciones">
+    <input type="search" id="buscar" placeholder="Buscar por nombre, cédula o correo...">
+    <a href="formulario.html" class="btn btn-pequeno">+ Nuevo usuario</a>
+  </div>
+
+  <div class="tabla-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>N.º</th>
+          <th>Nombres y apellidos</th>
+          <th>Cédula</th>
+          <th>Correo</th>
+          <th>Rol</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tabla-usuarios"></tbody>
+    </table>
+  </div>
+</main>
+
+<script src="js/lista.js"></script>
+</body>
+</html>

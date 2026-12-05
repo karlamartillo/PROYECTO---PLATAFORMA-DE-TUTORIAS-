@@ -1,0 +1,70 @@
+/* ===== Estilos del módulo Materias y disponibilidad =====
+   Se carga DESPUÉS de ../css/estilos.css */
+
+[hidden] { display: none !important; }
+
+.caja-ancha { max-width: 900px; margin: 0 auto 28px; }
+.caja-ancha h2 { text-align: left; font-size: 1.35rem; }
+.sub { color: #666; margin: 0 0 16px; padding-bottom: 14px; border-bottom: 2px solid var(--azul-claro); }
+.titulo-tabla { color: var(--azul); margin: 26px 0 8px; }
+
+.atajos { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+.atajos a {
+  background: #fff; color: var(--azul); font-weight: bold; text-decoration: none;
+  padding: 8px 18px; border-radius: 999px; border: 1px solid var(--borde);
+}
+.atajos a:hover { background: var(--azul-claro); }
+
+/* ----- Formulario ----- */
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
+textarea { min-height: 90px; resize: vertical; }
+.hint { font-size: .8rem; color: #666; margin-top: 4px; }
+.err { font-size: .83rem; color: var(--error); font-weight: bold; margin-top: 4px; min-height: 1.3em; }
+.err:not(:empty)::before { content: "✖ "; }
+
+/* Anula los estilos automáticos del navegador: solo manda la validación de JavaScript */
+.form-materias input:user-valid, .form-materias select:user-valid,
+.form-materias input:user-invalid, .form-materias select:user-invalid {
+  border-color: var(--borde);
+  background: #fafbfe;
+}
+.form-materias input.ok, .form-materias select.ok, .form-materias textarea.ok {
+  border-color: var(--exito); background: #f1faf5;
+}
+.form-materias input.bad, .form-materias select.bad, .form-materias textarea.bad {
+  border-color: var(--error); background: #fdf3f2;
+}
+
+/* ----- Avisos ----- */
+.msg { display: none; padding: 14px 16px; border-radius: 10px; margin-bottom: 14px; font-weight: bold; }
+.msg.s {
+  display: block; background: #e8f5ee; color: #14532d;
+  border: 2px solid var(--exito); border-left: 8px solid var(--exito);
+  box-shadow: 0 4px 10px rgba(46, 139, 87, .2);
+}
+.msg.e {
+  display: block; background: #fdecea; color: #991b1b;
+  border: 2px solid #dc2626; border-left: 8px solid #dc2626;
+  box-shadow: 0 4px 10px rgba(220, 38, 38, .2);
+}
+#avisoDocentes { max-width: 900px; margin: 0 auto 24px; }
+#avisoDocentes a { color: #991b1b; }
+
+/* ----- Botones ----- */
+.btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.btn-gris { background: #6b7280; }
+.btn-editar { background: #2563eb; }
+.btn-eliminar { background: var(--error); }
+.btn-pequeno { padding: 6px 12px; font-size: .82rem; margin-top: 0; margin-right: 6px; }
+.arm { background: #7f1d1d; }
+
+/* ----- Tablas y consulta ----- */
+.scroll { overflow-x: auto; margin-top: 8px; }
+.empty { color: #666; text-align: center; padding: 16px; }
+.day { margin-top: 12px; font-weight: bold; color: var(--azul); }
+.chip {
+  display: inline-block; background: var(--azul-claro); color: var(--azul);
+  border-radius: 8px; padding: 4px 10px; margin: 4px 6px 0 0; font-size: .85rem;
+}
+
+@media (max-width: 640px) { .row { grid-template-columns: 1fr; } }

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendamiento de tutorías - Plataforma de Tutorías</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="stylesheet" href="css/agendamiento.css">
+</head>
+<body>
+
+<header class="encabezado">
+  <img class="logo" src="img/LOGO-TUTORIAS.png" alt="Logo">
+  <div>
+    <h1>Plataforma de Tutorías</h1>
+    <p>Sistema web para coordinar tutorías académicas de la Universidad de Guayaquil</p>
+    <p class="autor">Grupo #8 | Curso: SOF-S-MA-6-3</p>
+  </div>
+</header>
+
+<nav class="menu">
+  <a href="../index.html">Inicio</a>
+  <a href="../usuarios/index.html">Usuarios</a>
+  <a href="../materias/index.html">Materias</a>
+  <a class="activo" href="index.html">Agendar</a>
+  <a href="../seguimiento/index.html">Seguimiento</a>
+  <a href="../retroalimentacion/index.html">Retroalimentación</a>
+  <a href="../login.html">Cerrar sesión</a>
+</nav>
+
+<main class="contenedor">
+  <h2>Agendamiento de tutorías</h2>
+  <p class="subtitulo">Solicita una tutoría en los horarios que el docente tiene libres.</p>
+
+  <div id="avisoDatos" class="msg e" hidden></div>
+
+  <section class="caja caja-ancha" id="solicitud">
+    <h2>Solicitud de tutoría</h2>
+    <div id="msgSol" class="msg" role="status"></div>
+
+    <!-- novalidate: la validación la hace JavaScript, no el navegador -->
+    <form id="miFormulario" class="form-agendamiento" novalidate>
+      <div class="row">
+        <div>
+          <label for="estudiante">Estudiante *</label>
+          <select id="estudiante"></select>
+          <div class="err" id="e-estudiante"></div>
+        </div>
+        <div>
+          <label for="docente">Docente *</label>
+          <select id="docente"></select>
+          <div class="hint">Solo aparecen docentes con horarios libres.</div>
+          <div class="err" id="e-docente"></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="materia">Materia *</label>
+          <select id="materia" disabled></select>
+          <div class="err" id="e-materia"></div>
+        </div>
+        <div>
+          <label for="dia">Día disponible *</label>
+          <select id="dia" disabled></select>
+          <div class="err" id="e-dia"></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="fecha">Fecha de la tutoría *</label>
+          <input type="date" id="fecha" disabled>
+          <div class="hint">Debe coincidir con el día elegido (hasta 60 días de anticipación).</div>
+          <div class="err" id="e-fecha"></div>
+        </div>
+        <div>
+          <label for="hora">Horario *</label>
+          <select id="hora" disabled></select>
+          <div class="hint" id="hintHora">Cada tutoría dura 60 minutos.</div>
+          <div class="err" id="e-hora"></div>
+        </div>
+      </div>
+
+      <label for="motivo">Motivo de la tutoría *</label>
+      <textarea id="motivo" placeholder="Ej: Necesito reforzar el tema de arreglos en JavaScript."></textarea>
+      <div class="hint">Mínimo 10 y máximo 200 caracteres. <span id="cnt">0/200</span></div>
+      <div class="err" id="e-motivo"></div>
+
+      <div class="btns">
+        <button type="submit" class="btn" id="btnSolicitar">Solicitar tutoría</button>
+        <button type="button" class="btn btn-gris" id="btnNuevaSolicitud">Limpiar campos</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="caja caja-ancha" id="listado">
+    <h2>Tutorías por estado</h2>
+    <p class="sub" id="subLista">Estas son las tutorías registradas en el sistema.</p>
+    <div id="msgLista" class="msg" role="status"></div>
+
+    <div class="barra-filtro">
+      <div>
+        <label for="filtroEstado">Filtrar por estado</label>
+        <select id="filtroEstado">
+          <option value="">Todas</option>
+          <option value="pendiente">Pendientes</option>
+          <option value="confirmada">Confirmadas</option>
+          <option value="cancelada">Canceladas</option>
+        </select>
+      </div>
+      <div class="resumen" id="resumen"></div>
+    </div>
+
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>N.º</th><th>Estudiante</th><th>Docente</th><th>Materia y motivo</th>
+            <th>Fecha</th><th>Horario</th><th>Estado</th><th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tTut"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Panel: reprogramar una tutoría (solo docente) -->
+  <section class="caja caja-ancha panel-accion" id="panelReprogramar" hidden>
+    <h2>Reprogramar tutoría</h2>
+    <p class="sub" id="resumenRepro"></p>
+    <div id="msgRepro" class="msg" role="status"></div>
+    <form id="fRepro" class="form-agendamiento" novalidate>
+      <div class="row">
+        <div>
+          <label for="rFecha">Nueva fecha *</label>
+          <input type="date" id="rFecha">
+          <div class="err" id="e-rFecha"></div>
+        </div>
+        <div>
+          <label for="rHora">Nuevo horario *</label>
+          <select id="rHora" disabled></select>
+          <div class="err" id="e-rHora"></div>
+        </div>
+      </div>
+      <div class="btns">
+        <button type="submit" class="btn">Guardar cambio</button>
+        <button type="button" class="btn btn-gris" id="btnCerrarRepro">Cancelar</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Panel: rechazar una solicitud (solo docente) -->
+  <section class="caja caja-ancha panel-accion" id="panelRechazo" hidden>
+    <h2>Rechazar solicitud</h2>
+    <p class="sub" id="resumenRechazo"></p>
+    <form id="fRechazo" class="form-agendamiento" novalidate>
+      <label for="rzMotivo">Motivo del rechazo *</label>
+      <textarea id="rzMotivo" placeholder="Ej: Ese día tengo una reunión de facultad."></textarea>
+      <div class="hint">Mínimo 10 y máximo 150 caracteres. <span id="cntRz">0/150</span></div>
+      <div class="err" id="e-rzMotivo"></div>
+      <div class="btns">
+        <button type="submit" class="btn btn-eliminar">Rechazar solicitud</button>
+        <button type="button" class="btn btn-gris" id="btnCerrarRechazo">Volver</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<script src="js/agendamiento.js"></script>
+</body>
+</html>

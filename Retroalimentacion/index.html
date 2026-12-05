@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retroalimentación y reportes - Plataforma de Tutorías</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="stylesheet" href="css/retroalimentacion.css">
+</head>
+<body>
+
+<header class="encabezado">
+  <img class="logo" src="img/LOGO-TUTORIAS.png" alt="Logo">
+  <div>
+    <h1>Plataforma de Tutorías</h1>
+    <p>Sistema web para coordinar tutorías académicas de la Universidad de Guayaquil</p>
+    <p class="autor">Grupo #8 | Curso: SOF-S-MA-6-3</p>
+  </div>
+</header>
+
+<nav class="menu">
+  <a href="../index.html">Inicio</a>
+  <a href="../usuarios/index.html">Usuarios</a>
+  <a href="../materias/index.html">Materias</a>
+  <a href="../agendamiento/index.html">Agendar</a>
+  <a href="../seguimiento/index.html">Seguimiento</a>
+  <a class="activo" href="index.html">Retroalimentación</a>
+  <a href="../login.html">Cerrar sesión</a>
+</nav>
+
+<main class="contenedor">
+  <h2>Retroalimentación y reportes</h2>
+  <p class="subtitulo" id="subtitulo">Califica las tutorías realizadas, deja tus comentarios y genera reportes.</p>
+
+  <div id="avisoDatos" class="msg e" hidden></div>
+
+  <!-- ================= EVALUACIÓN Y COMENTARIO ================= -->
+  <section class="caja caja-ancha" id="seccionEvaluar">
+    <h2>Evaluar tutoría</h2>
+    <p class="sub" id="subEvaluar">Solo aparecen tutorías ya realizadas que todavía no has evaluado.</p>
+
+    <div id="mensajeEvaluacion" class="msg" role="status"></div>
+
+    <!-- novalidate: la validación la hace JavaScript, no el navegador -->
+    <form id="formEvaluacion" novalidate>
+      <div class="campo-grupo">
+        <label for="tutoria">Tutoría realizada *</label>
+        <select id="tutoria"></select>
+        <small class="ayuda-campo" id="ayudaTutoria"></small>
+        <span class="mensaje-error" id="error-tutoria"></span>
+      </div>
+
+      <div class="info-tutoria" id="infoTutoria" hidden></div>
+
+      <div class="campo-grupo" id="grupoCalif">
+        <label>Calificación (1 a 5) *</label>
+        <div class="opciones-calif">
+          <label><input type="radio" name="calif" value="1"> 1</label>
+          <label><input type="radio" name="calif" value="2"> 2</label>
+          <label><input type="radio" name="calif" value="3"> 3</label>
+          <label><input type="radio" name="calif" value="4"> 4</label>
+          <label><input type="radio" name="calif" value="5"> 5</label>
+        </div>
+        <small class="ayuda-campo">1 = muy deficiente, 5 = excelente.</small>
+        <span class="mensaje-error" id="error-calif"></span>
+      </div>
+
+      <div class="campo-grupo">
+        <label for="comentario">Comentario * <span class="contador" id="contador">0/300</span></label>
+        <textarea id="comentario" rows="4" maxlength="400"></textarea>
+        <span class="mensaje-error" id="error-comentario"></span>
+      </div>
+
+      <div class="btns">
+        <button type="submit" class="btn">Enviar evaluación</button>
+        <button type="button" class="btn btn-gris" id="btnLimpiarEval">Limpiar</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ================= EVALUACIONES REGISTRADAS ================= -->
+  <section class="caja caja-ancha" id="seccionLista">
+    <h2 id="tituloLista">Evaluaciones registradas</h2>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>N.º</th><th>Fecha</th><th>Materia</th><th id="thOtro">Docente</th><th>Autor</th><th>Calif.</th><th>Comentario</th><th>Acciones</th></tr>
+        </thead>
+        <tbody id="cuerpoEvaluaciones"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= REPORTES ================= -->
+  <section class="caja caja-ancha" id="seccionReporte">
+    <h2>Generar reporte de tutorías</h2>
+    <p class="sub">Resumen de tutorías realizadas con su promedio de calificación.</p>
+
+    <div id="mensajeReporte" class="msg" role="status"></div>
+
+    <form id="formReporte" novalidate>
+      <div class="fila-campos">
+        <div class="campo-grupo">
+          <label for="tipoReporte">Tipo de reporte *</label>
+          <select id="tipoReporte">
+            <option value="">-- Seleccione --</option>
+            <option value="docente">Por docente</option>
+            <option value="materia">Por materia</option>
+          </select>
+          <span class="mensaje-error" id="error-tipoReporte"></span>
+        </div>
+        <div class="campo-grupo">
+          <label for="filtro" id="lblFiltro">Docente / Materia *</label>
+          <select id="filtro" disabled>
+            <option value="">-- Primero elija el tipo --</option>
+          </select>
+          <span class="mensaje-error" id="error-filtro"></span>
+        </div>
+      </div>
+
+      <div class="fila-campos">
+        <div class="campo-grupo">
+          <label for="desde">Fecha desde *</label>
+          <input type="date" id="desde">
+          <span class="mensaje-error" id="error-desde"></span>
+        </div>
+        <div class="campo-grupo">
+          <label for="hasta">Fecha hasta *</label>
+          <input type="date" id="hasta">
+          <span class="mensaje-error" id="error-hasta"></span>
+        </div>
+      </div>
+
+      <div class="campo-grupo">
+        <label for="califMin">Calificación mínima (opcional, 1 a 5)</label>
+        <input type="text" id="califMin" placeholder="Ej: 3" maxlength="3" inputmode="numeric">
+        <span class="mensaje-error" id="error-califMin"></span>
+      </div>
+
+      <div class="btns">
+        <button type="submit" class="btn">Generar reporte</button>
+        <button type="button" class="btn btn-gris" id="btnLimpiarRep">Limpiar</button>
+      </div>
+    </form>
+
+    <div id="resultadoReporte" hidden>
+      <h3 class="titulo-reporte" id="tituloReporte"></h3>
+      <div class="resumen-reporte" id="resumenReporte"></div>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr><th>N.º</th><th>Fecha</th><th>Docente</th><th>Materia</th><th id="thEst">Estudiante</th><th>Calificación</th><th>Comentario del estudiante</th></tr>
+          </thead>
+          <tbody id="cuerpoReporte"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="js/retroalimentacion.js"></script>
+</body>
+</html>

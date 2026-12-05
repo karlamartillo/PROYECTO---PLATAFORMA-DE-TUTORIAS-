@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro - Plataforma de Tutorías</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header class="encabezado">
+  <img class="logo" src="img/LOGO-TUTORIAS.png" alt="Logo">
+  <div>
+    <h1>Plataforma de Tutorías</h1>
+    <p>Sistema web para coordinar tutorías académicas de la Universidad de Guayaquil</p>
+    <p class="autor">| Grupo #8 | Curso: SOF-S-MA-6-3</p>
+  </div>
+</header>
+
+  <nav class="menu">
+    <a href="login.html">Iniciar sesión</a>
+    <a class="activo" href="registro.html">Registro</a>
+  </nav>
+
+  <main class="contenedor">
+    <h2>Formulario de Registro</h2>
+
+    <div class="caja">
+      <div class="alerta-exito" id="exito">
+              <div class="alerta-error" id="errorRegistro"></div>
+        ¡Registro exitoso! Ya puedes <a href="login.html">iniciar sesión</a>.
+      </div>
+
+      <form action="registro.html#exito" method="post">
+
+        <label for="nombres">Nombres</label>
+        <input type="text" id="nombres" name="nombres" minlength="2" required>
+        <span class="msg-error">Escribe tus nombres (mínimo 2 letras).</span>
+        <span class="msg-ok">Nombres correctos.</span>
+
+        <label for="apellidos">Apellidos</label>
+        <input type="text" id="apellidos" name="apellidos" minlength="2" required>
+        <span class="msg-error">Escribe tus apellidos (mínimo 2 letras).</span>
+        <span class="msg-ok">Apellidos correctos.</span>
+
+        <label for="cedula">Cédula (10 dígitos)</label>
+        <input type="text" id="cedula" name="cedula" pattern="[0-9]{10}"
+               maxlength="10" inputmode="numeric" required>
+        <span class="msg-error">La cédula debe tener exactamente 10 números.</span>
+        <span class="msg-ok">Cédula válida.</span>
+
+        <label for="correo">Correo</label>
+        <input type="email" id="correo" name="correo" required>
+        <span class="msg-error">Escribe un correo válido, por ejemplo usuario@correo.com.</span>
+        <span class="msg-ok">Correo válido.</span>
+
+        <label for="rol">Soy</label>
+        <select id="rol" name="rol" required>
+          <option value="">Selecciona...</option>
+          <option value="estudiante">Estudiante</option>
+          <option value="docente">Docente</option>
+        </select>
+        <span class="msg-error">Selecciona si eres estudiante o docente.</span>
+        <span class="msg-ok">✔ Rol seleccionado.</span>
+
+        <label for="clave">Contraseña (mínimo 6 caracteres)</label>
+        <input type="password" id="clave" name="clave" minlength="6" required>
+        <span class="msg-error">La contraseña debe tener al menos 6 caracteres.</span>
+        <span class="msg-ok">Contraseña válida.</span>
+
+        <p style="margin-top:14px">
+          <input type="checkbox" id="terminos" name="terminos" required>
+          <label for="terminos" class="en-linea">Acepto los términos y condiciones</label>
+          <span class="msg-error">Debes aceptar los términos y condiciones.</span>
+        </p>
+
+        <button type="submit" class="btn btn-bloque">Registrarme</button>
+      </form>
+
+      <p class="enlace-centro">¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
+    </div>
+  </main>
+   <script>
+    document.querySelector("form").addEventListener("submit", function (e) {
+      const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+      const error = document.getElementById("errorRegistro");
+
+      const nuevo = {
+        id:        Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        nombres:   document.getElementById("nombres").value.trim(),
+        apellidos: document.getElementById("apellidos").value.trim(),
+        cedula:    document.getElementById("cedula").value.trim(),
+        correo:    document.getElementById("correo").value.trim().toLowerCase(),
+        rol:       document.getElementById("rol").value,
+        clave:     document.getElementById("clave").value
+      };
+
+      if (usuarios.some(u => u.correo === nuevo.correo)) {
+        e.preventDefault();
+        error.textContent = "⚠️ Ya existe una cuenta con ese correo.";
+        error.style.display = "block";
+        return;
+      }
+      if (usuarios.some(u => u.cedula === nuevo.cedula)) {
+        e.preventDefault();
+        error.textContent = "⚠️ Ya existe una cuenta con esa cédula.";
+        error.style.display = "block";
+        return;
+      }
+
+      usuarios.push(nuevo);
+      localStorage.setItem("usuarios", JSON.stringify(usuarios));
+    });
+
+  </script>
+</body>
+</html>

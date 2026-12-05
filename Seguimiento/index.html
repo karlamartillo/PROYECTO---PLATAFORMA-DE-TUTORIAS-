@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seguimiento de sesiones - Plataforma de Tutorías</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="stylesheet" href="css/seguimiento.css">
+</head>
+<body>
+
+<header class="encabezado">
+  <img class="logo" src="img/LOGO-TUTORIAS.png" alt="Logo">
+  <div>
+    <h1>Plataforma de Tutorías</h1>
+    <p>Sistema web para coordinar tutorías académicas de la Universidad de Guayaquil</p>
+    <p class="autor">Grupo #8 | Curso: SOF-S-MA-6-3</p>
+  </div>
+</header>
+
+<nav class="menu">
+  <a href="../index.html">Inicio</a>
+  <a href="../usuarios/index.html">Usuarios</a>
+  <a href="../materias/index.html">Materias</a>
+  <a href="../agendamiento/index.html">Agendar</a>
+  <a class="activo" href="index.html">Seguimiento</a>
+  <a href="../retroalimentacion/index.html">Retroalimentación</a>
+  <a href="../login.html">Cerrar sesión</a>
+</nav>
+
+<main class="contenedor">
+  <h2>Seguimiento de sesiones</h2>
+  <p class="subtitulo" id="subtitulo">Registra cómo fue cada tutoría y consulta el historial.</p>
+
+  <div id="avisoDatos" class="msg e" hidden></div>
+
+  <!-- Registro de la sesión (solo docente) -->
+  <section class="caja caja-ancha" id="registro">
+    <h2>Registro de sesión de tutoría</h2>
+    <p class="sub">Registra si la tutoría se realizó, la asistencia del estudiante, los temas abordados y los acuerdos.</p>
+
+    <div id="mensajeConfirmacion" class="msg" role="status"></div>
+
+    <!-- novalidate: la validación la hace JavaScript, no el navegador -->
+    <form id="formSeguimientoSesion" class="formulario-sesion" novalidate>
+
+      <div class="campo-grupo">
+        <label for="tutoriaSesion">Tutoría *</label>
+        <select id="tutoriaSesion" name="tutoriaSesion"></select>
+        <small class="ayuda-campo" id="ayudaTutoria">Solo aparecen tutorías confirmadas cuya fecha ya llegó.</small>
+        <span class="mensaje-error" id="error-tutoriaSesion"></span>
+      </div>
+
+      <div class="info-tutoria" id="infoTutoria" hidden></div>
+
+      <div class="fila-campos">
+        <div class="campo-grupo">
+          <label for="fechaSesion">Fecha de la sesión *</label>
+          <input type="date" id="fechaSesion" name="fechaSesion">
+          <small class="ayuda-campo">No puede ser futura ni anterior a la fecha de la tutoría.</small>
+          <span class="mensaje-error" id="error-fechaSesion"></span>
+        </div>
+        <div class="campo-grupo">
+          <label for="estadoSesion">Estado de la sesión *</label>
+          <select id="estadoSesion" name="estadoSesion">
+            <option value="">-- Seleccione un estado --</option>
+            <option value="Realizada">Realizada</option>
+            <option value="Inasistencia del estudiante">Inasistencia del estudiante</option>
+            <option value="Inasistencia del docente">Inasistencia del docente</option>
+          </select>
+          <span class="mensaje-error" id="error-estadoSesion"></span>
+        </div>
+      </div>
+
+      <div class="campo-grupo">
+        <label for="asistenciaEstudiante">Asistencia del estudiante *</label>
+        <select id="asistenciaEstudiante" name="asistenciaEstudiante">
+          <option value="">-- Seleccione asistencia --</option>
+          <option value="Presente">Presente</option>
+          <option value="Tardanza">Tardanza</option>
+          <option value="Ausente">Ausente</option>
+        </select>
+        <span class="mensaje-error" id="error-asistenciaEstudiante"></span>
+      </div>
+
+      <div class="campo-grupo">
+        <label for="temasTratados">Temas tratados *</label>
+        <textarea id="temasTratados" name="temasTratados" rows="3"
+          placeholder="Describa los temas académicos revisados durante la sesión..."></textarea>
+        <small class="ayuda-campo">Mínimo 10 y máximo 500 caracteres. <span id="cntTemas">0/500</span></small>
+        <span class="mensaje-error" id="error-temasTratados"></span>
+      </div>
+
+      <div class="campo-grupo">
+        <label for="acuerdosCompromisos">Acuerdos y compromisos</label>
+        <textarea id="acuerdosCompromisos" name="acuerdosCompromisos" rows="3"
+          placeholder="Indique tareas, fechas de entrega o acuerdos de seguimiento..."></textarea>
+        <small class="ayuda-campo">Obligatorio (mínimo 10 caracteres) si la sesión fue marcada como Realizada.</small>
+        <span class="mensaje-error" id="error-acuerdosCompromisos"></span>
+      </div>
+
+      <div class="btns">
+        <button type="submit" class="btn">Guardar seguimiento</button>
+        <button type="button" id="btnLimpiar" class="btn btn-gris">Limpiar campos</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Historial (docente y estudiante) -->
+  <section class="caja caja-ancha" id="historial">
+    <h2>Historial de sesiones</h2>
+    <p class="sub" id="subHistorial">Sesiones registradas en el sistema.</p>
+    <div id="msgHistorial" class="msg" role="status"></div>
+
+    <div class="filtros">
+      <div id="grupoFiltroEstudiante">
+        <label for="filtroEstudiante">Estudiante</label>
+        <select id="filtroEstudiante"></select>
+      </div>
+      <div id="grupoFiltroDocente">
+        <label for="filtroDocente">Docente</label>
+        <select id="filtroDocente"></select>
+      </div>
+      <div>
+        <label for="filtroMateria">Materia</label>
+        <select id="filtroMateria"></select>
+      </div>
+      <div>
+        <label for="filtroEstado">Estado</label>
+        <select id="filtroEstado">
+          <option value="">Todos</option>
+          <option value="Realizada">Realizada</option>
+          <option value="Inasistencia del estudiante">Inasistencia del estudiante</option>
+          <option value="Inasistencia del docente">Inasistencia del docente</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>N.º</th><th>Fecha</th><th id="thPersona">Estudiante</th><th>Materia</th>
+            <th>Estado</th><th>Asistencia</th><th>Temas / acuerdos</th><th id="thAcciones">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpoHistorial"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script src="js/seguimiento.js"></script>
+</body>
+</html>

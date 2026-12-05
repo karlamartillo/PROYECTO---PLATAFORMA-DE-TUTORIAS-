@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión - Plataforma de Tutorías</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header class="encabezado">
+  <img class="logo" src="img/LOGO-TUTORIAS.png" alt="Logo">
+  <div>
+    <h1>Plataforma de Tutorías</h1>
+    <p>Sistema web para coordinar tutorías académicas de la Universidad de Guayaquil</p>
+    <p class="autor">| Grupo #8 | Curso: SOF-S-MA-6-3</p>
+  </div>
+</header>
+
+  <nav class="menu">
+    <a class="activo" href="login.html">Iniciar sesión</a>
+    <a href="registro.html">Registro</a>
+  </nav>
+
+  <main class="contenedor">
+    <h2>Iniciar sesión</h2>
+
+    <div class="caja">
+      <div class="alerta-error" id="errorLogin"></div>
+
+      <form action="index.html" method="post">
+
+        <label for="correo">Correo</label>
+        <input type="email" id="correo" name="correo" placeholder="usuario@correo.com" required>
+        <span class="msg-error">Escribe un correo válido, por ejemplo usuario@correo.com.</span>
+        <span class="msg-ok">Correo válido.</span>
+
+        <label for="clave">Contraseña</label>
+        <input type="password" id="clave" name="clave" minlength="6" required>
+        <span class="msg-error">La contraseña debe tener al menos 6 caracteres.</span>
+        <span class="msg-ok">Contraseña válida.</span>
+
+        <label for="rol">Ingresar como</label>
+        <select id="rol" name="rol" required>
+          <option value="">Selecciona...</option>
+          <option value="estudiante">Estudiante</option>
+          <option value="docente">Docente</option>
+        </select>
+        <span class="msg-error">Selecciona si eres estudiante o docente.</span>
+        <span class="msg-ok">Rol seleccionado.</span>
+
+        <button type="submit" class="btn btn-bloque">Entrar</button>
+      </form>
+
+      <p class="enlace-centro">¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a></p>
+    </div>
+  </main>
+  
+  <!-- Validación de usuarios, contraseñas y roles -->
+   
+  <script>
+      sessionStorage.removeItem("sesionActual");
+  document.querySelector("form").addEventListener("submit", function (e) {
+    const correo = document.getElementById("correo").value.trim().toLowerCase();
+    const clave  = document.getElementById("clave").value;
+    const rol    = document.getElementById("rol").value;
+    const error  = document.getElementById("errorLogin");
+
+    const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+    const usuario = usuarios.find(u => u.correo === correo && u.clave === clave);
+
+    if (!usuario) {
+      e.preventDefault();
+      error.textContent = "Correo o contraseña incorrectos.";
+      error.style.display = "block";
+      return;
+    }
+
+    if (usuario.rol !== rol) {
+      e.preventDefault();
+      error.textContent = "Tu cuenta está registrada como " + usuario.rol +
+                          ". No puedes ingresar como " + rol + ".";
+      error.style.display = "block";
+    }
+
+        // Guardar la sesión (variable de sesión)
+    if (!usuario.id) {
+      usuario.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      localStorage.setItem("usuarios", JSON.stringify(usuarios));
+    }
+    sessionStorage.setItem("sesionActual", JSON.stringify({
+      id: usuario.id, nombres: usuario.nombres, apellidos: usuario.apellidos,
+      correo: usuario.correo, rol: usuario.rol
+    }));
+
+  });
+
+</script> 
+</body>
+</html>

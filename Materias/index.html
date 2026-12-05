@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materias y disponibilidad - Plataforma de Tutorías</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="stylesheet" href="css/materias.css">
+</head>
+<body>
+
+<header class="encabezado">
+  <img class="logo" src="img/LOGO-TUTORIAS.png" alt="Logo">
+  <div>
+    <h1>Plataforma de Tutorías</h1>
+    <p>Sistema web para coordinar tutorías académicas de la Universidad de Guayaquil</p>
+    <p class="autor">Grupo #8 | Curso: SOF-S-MA-6-3</p>
+  </div>
+</header>
+
+<nav class="menu">
+  <a href="../index.html">Inicio</a>
+  <a href="../usuarios/index.html">Usuarios</a>
+  <a class="activo" href="index.html">Materias</a>
+  <a href="../agendamiento/index.html">Agendar</a>
+  <a href="../seguimiento/index.html">Seguimiento</a>
+  <a href="../retroalimentacion/index.html">Retroalimentación</a>
+  <a href="../login.html">Cerrar sesión</a>
+</nav>
+
+<main class="contenedor">
+  <h2>Gestión de materias y disponibilidad</h2>
+  <p class="subtitulo">Registra las materias, asígnalas a un docente y define sus horarios libres.</p>
+
+  <div class="atajos">
+    <a href="#materias">Materias</a>
+    <a href="#disponibilidad">Disponibilidad</a>
+    <a href="#consulta">Consulta por docente</a>
+  </div>
+
+  <div id="avisoDocentes" class="msg e" hidden>
+    Todavía no hay docentes registrados. Primero registra al menos un usuario con rol
+    <strong>Docente</strong> en el módulo <a href="../usuarios/formulario.html">Usuarios</a>.
+  </div>
+
+<section class="caja caja-ancha" id="materias">
+  <h2>Registro de Materias</h2>
+  <p class="sub">Crea, edita y elimina materias, y asigna cada una a un docente.</p>
+  <div id="msgMat" class="msg" role="status"></div>
+  <form id="fMat" class="form-materias" novalidate>
+    <div class="row">
+      <div><label for="mCod">Código de la materia *</label>
+        <input id="mCod" autocomplete="off" placeholder="MAT-001"><div class="hint">Formato requerido: MAT-NNN (ej. MAT-001).</div><div class="err" id="e-mCod"></div></div>
+      <div><label for="mNom">Nombre de la materia *</label>
+        <input id="mNom" autocomplete="off" placeholder="Química General"><div class="hint">Entre 3 y 50 caracteres, sin símbolos especiales.</div><div class="err" id="e-mNom"></div></div>
+    </div>
+    <div class="row">
+      <div><label for="mDoc">Docente asignado *</label>
+        <select id="mDoc"></select><div class="err" id="e-mDoc"></div></div>
+      <div><label for="mCre">Créditos *</label>
+        <input id="mCre" type="number" placeholder="1 a 6"><div class="hint">Número entero entre 1 y 6.</div><div class="err" id="e-mCre"></div></div>
+    </div>
+    <label for="mDes">Descripción *</label>
+    <textarea id="mDes"></textarea><div class="hint">Mínimo 10 y máximo 200 caracteres. <span id="cnt">0/200</span></div><div class="err" id="e-mDes"></div>
+    <div class="btns"><button class="btn" id="btnMat" type="submit">Guardar materia</button><button class="btn btn-gris" type="button" id="clrMat">Limpiar campos</button></div>
+  </form>
+  <h3 class="titulo-tabla">Materias registradas</h3>
+  <div class="scroll"><table><thead><tr><th>Código</th><th>Materia</th><th>Docente</th><th>Créd.</th><th>Descripción</th><th>Acciones</th></tr></thead><tbody id="tMat"></tbody></table></div>
+</section>
+
+
+<section class="caja caja-ancha" id="disponibilidad">
+  <h2>Registro de Disponibilidad Horaria</h2>
+  <p class="sub">Registra los horarios libres del docente por día y hora para cada materia asignada.</p>
+  <div id="msgDis" class="msg" role="status"></div>
+  <form id="fDis" class="form-materias" novalidate>
+    <div class="row">
+      <div><label for="dDoc">Docente *</label><select id="dDoc"></select><div class="err" id="e-dDoc"></div></div>
+      <div><label for="dMat">Materia *</label><select id="dMat"></select><div class="hint">Solo aparecen las materias asignadas al docente.</div><div class="err" id="e-dMat"></div></div>
+    </div>
+    <div class="row">
+      <div><label for="dDia">Día *</label>
+        <select id="dDia"><option value="">Seleccione…</option><option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option>Viernes</option><option>Sábado</option></select><div class="err" id="e-dDia"></div></div>
+      <div></div>
+    </div>
+    <div class="row">
+      <div><label for="dIni">Hora de inicio *</label><input id="dIni" type="time"><div class="hint">Entre 07:00 y 21:00.</div><div class="err" id="e-dIni"></div></div>
+      <div><label for="dFin">Hora de fin *</label><input id="dFin" type="time"><div class="hint">Debe ser posterior al inicio (mínimo 30 minutos).</div><div class="err" id="e-dFin"></div></div>
+    </div>
+    <div class="btns"><button class="btn" type="submit">Guardar disponibilidad</button><button class="btn btn-gris" type="button" id="clrDis">Limpiar campos</button></div>
+  </form>
+  <h3 class="titulo-tabla">Historial reciente de disponibilidad</h3>
+  <div class="scroll"><table><thead><tr><th>Docente</th><th>Materia</th><th>Día</th><th>Horario</th><th>Acciones</th></tr></thead><tbody id="tDis"></tbody></table></div>
+</section>
+
+
+<section class="caja caja-ancha" id="consulta">
+  <h2>Consultar disponibilidad por docente</h2>
+  <p class="sub">Selecciona un docente para ver sus materias y horarios libres.</p>
+  <label for="qDoc">Docente *</label><select id="qDoc"></select><div class="err" id="e-qDoc"></div>
+  <div id="resQ" style="margin-top:12px"></div>
+</section>
+
+
+</main>
+
+<script src="js/materias.js"></script>
+</body>
+</html>

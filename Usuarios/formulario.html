@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulario de usuario - Plataforma de Tutorías</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="stylesheet" href="css/usuarios.css">
+</head>
+<body>
+
+<header class="encabezado">
+  <img class="logo" src="img/LOGO-TUTORIAS.png" alt="Logo">
+  <div>
+    <h1>Plataforma de Tutorías</h1>
+    <p>Sistema web para coordinar tutorías académicas de la Universidad de Guayaquil</p>
+    <p class="autor">Grupo #8 | Curso: SOF-S-MA-6-3</p>
+  </div>
+</header>
+
+<nav class="menu">
+  <a href="../index.html">Inicio</a>
+  <a class="activo" href="index.html">Usuarios</a>
+  <a href="../materias/index.html">Materias</a>
+  <a href="../agendamiento/index.html">Agendar</a>
+  <a href="../seguimiento/index.html">Seguimiento</a>
+  <a href="../retroalimentacion/index.html">Retroalimentación</a>
+  <a href="../login.html">Cerrar sesión</a>
+</nav>
+
+<main class="contenedor">
+  <h2 id="titulo-formulario">Registrar usuario</h2>
+  <p class="subtitulo">Completa todos los campos. Los datos se validan antes de guardarse.</p>
+
+  <div class="caja caja-ancha">
+
+    <div id="aviso" class="aviso" role="alert" hidden></div>
+
+    <!-- novalidate: la validación la hace JavaScript, no el navegador -->
+    <form id="form-usuario" class="form-usuario" novalidate autocomplete="off">
+
+      <h3 class="seccion">Datos personales</h3>
+      <div class="fila-doble">
+        <div class="campo">
+          <label for="nombres">Nombres</label>
+          <input type="text" id="nombres" placeholder="Ej: María José">
+          <small class="mensaje" id="msg-nombres"></small>
+        </div>
+        <div class="campo">
+          <label for="apellidos">Apellidos</label>
+          <input type="text" id="apellidos" placeholder="Ej: Pérez Vera">
+          <small class="mensaje" id="msg-apellidos"></small>
+        </div>
+      </div>
+      <div class="fila-doble">
+        <div class="campo">
+          <label for="cedula">Cédula</label>
+          <input type="text" id="cedula" maxlength="10" inputmode="numeric" placeholder="10 dígitos">
+          <small class="mensaje" id="msg-cedula"></small>
+        </div>
+        <div class="campo">
+          <label for="fechaNacimiento">Fecha de nacimiento</label>
+          <input type="date" id="fechaNacimiento">
+          <small class="mensaje" id="msg-fechaNacimiento"></small>
+        </div>
+      </div>
+
+      <h3 class="seccion">Contacto</h3>
+      <div class="fila-doble">
+        <div class="campo">
+          <label for="correo">Correo institucional</label>
+          <input type="text" id="correo" inputmode="email" placeholder="usuario@ug.edu.ec">
+          <small class="mensaje" id="msg-correo"></small>
+        </div>
+        <div class="campo">
+          <label for="celular">Celular</label>
+          <input type="text" id="celular" maxlength="10" inputmode="numeric" placeholder="0991234567">
+          <small class="mensaje" id="msg-celular"></small>
+        </div>
+      </div>
+
+      <h3 class="seccion">Perfil</h3>
+      <div class="campo">
+        <label for="rol">Rol</label>
+        <select id="rol">
+          <option value="">Selecciona...</option>
+          <option value="estudiante">Estudiante</option>
+          <option value="docente">Docente</option>
+        </select>
+        <small class="mensaje" id="msg-rol"></small>
+      </div>
+
+      <div id="bloque-estudiante" class="fila-doble" hidden>
+        <div class="campo">
+          <label for="carrera">Carrera</label>
+          <select id="carrera">
+            <option value="">Selecciona...</option>
+            <option>Ingeniería de Software</option>
+            <option>Sistemas de Información</option>
+            <option>Tecnologías de la Información</option>
+            <option>Diseño Gráfico</option>
+            <option>Otra</option>
+          </select>
+          <small class="mensaje" id="msg-carrera"></small>
+        </div>
+        <div class="campo">
+          <label for="nivel">Nivel (1 a 10)</label>
+          <input type="text" id="nivel" maxlength="2" inputmode="numeric" placeholder="Ej: 6">
+          <small class="mensaje" id="msg-nivel"></small>
+        </div>
+      </div>
+
+      <div id="bloque-docente" class="campo" hidden>
+        <label for="especialidad">Especialidad</label>
+        <input type="text" id="especialidad" placeholder="Ej: Programación Web">
+        <small class="mensaje" id="msg-especialidad"></small>
+      </div>
+
+      <h3 class="seccion">Seguridad</h3>
+      <div class="fila-doble">
+        <div class="campo">
+          <label for="clave">Contraseña</label>
+          <input type="password" id="clave" placeholder="Mínimo 8 caracteres">
+          <small class="mensaje" id="msg-clave"></small>
+        </div>
+        <div class="campo">
+          <label for="confirmarClave">Confirmar contraseña</label>
+          <input type="password" id="confirmarClave">
+          <small class="mensaje" id="msg-confirmarClave"></small>
+        </div>
+      </div>
+      <p class="ayuda" id="ayuda-clave">Debe incluir mayúscula, minúscula, número y símbolo, sin espacios.</p>
+
+      <div class="campo campo-check">
+        <input type="checkbox" id="terminos">
+        <label for="terminos">Acepto los términos y condiciones</label>
+        <small class="mensaje" id="msg-terminos"></small>
+      </div>
+
+      <div class="acciones-form">
+        <button type="submit" class="btn">Guardar</button>
+        <a href="index.html" class="btn btn-gris">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</main>
+
+<script src="js/validaciones.js"></script>
+</body>
+</html>
